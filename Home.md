@@ -30,3 +30,9 @@ remote:
 To ssh://gitlab.company.local/jonny64/deploy-mr.git
  * [new branch]      TASK-42 -> TASK-42
 ```
+
+## Merge task to integration branch
+```
+$ mr TASK-42 test
+# TBD
+```
