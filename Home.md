@@ -1,7 +1,7 @@
 # Goal
 This is a common Git flow command wrapper designed to automate routine git branch flow, such as deploying a feature branch as a GitLab merge request across a complex multi-branch workflow.
 
-`MR` stands for [Merge Request](https://docs.gitlab.com/ee/user/project/merge_requests) (GitLab), Change Request (Perforce), or [Pull Request](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests) (GitHub).
+`MR` stands for [Merge Request](https://docs.gitlab.com/ee/user/project/merge_requests) (GitLab) or [Pull Request](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests) (GitHub).
 
 In this document MR stands for both feature branch (ex.: a branch with name `TASK-42`) and associated merge request.
 
