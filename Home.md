@@ -11,13 +11,17 @@ npm install -g deploy-mr@latest
 # Usage
 ## Switch or create topic branch
 ```
-$ mr TASK-2841
-> git switch --create TASK-2841
-Switched to a new branch 'TASK-2841'
-git switch --create TASK-2841: 48.636ms
+$ mr TASK-42
+> git switch --create TASK-42
+Switched to a new branch 'TASK-42'
+git switch --create TASK-42: 48.636ms
 ```
 ## Push and create merge request
 ```
 $ mr
-# TBD
+> git symbolic-ref --short HEAD
+TASK-42
+git symbolic-ref --short HEAD: 37.212ms
+> git push origin TASK-42:TASK-42 -o merge_request.create -o merge_request.title='TASK-42' -o merge_request.target=main
+
 ```
