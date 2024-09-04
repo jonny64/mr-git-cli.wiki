@@ -15,7 +15,7 @@ npm install -g deploy-mr@latest
 # Usage
 ## Switch or create topic branch
 ```
-$ mr TASK-42
+$ mr TASK-42 [#TBD from release]
 > git switch --create TASK-42
 Switched to a new branch 'TASK-42'
 git switch --create TASK-42: 48.636ms
