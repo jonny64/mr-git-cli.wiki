@@ -1,5 +1,4 @@
-# Goal
-This is a common Git flow command wrapper designed to automate routine git branch flow, such as deploying a feature branch as a GitLab merge request across a complex multi-branch workflow.
+`mr` is a cli tool designed to automate routine git branch flow, such as deploying a feature branch across a complex multi-branch workflow.
 
 `MR` stands for [Merge Request](https://docs.gitlab.com/ee/user/project/merge_requests) (GitLab) or [Pull Request](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests) (GitHub).
 
@@ -18,7 +17,6 @@ npm install -g deploy-mr@latest
 $ mr TASK-42 [#TBD from release]
 > git switch --create TASK-42
 Switched to a new branch 'TASK-42'
-git switch --create TASK-42: 48.636ms
 ```
 ## Push and create merge request
 ```
