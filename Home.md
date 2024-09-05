@@ -23,7 +23,6 @@ Switched to a new branch 'TASK-42'
 $ mr
 > git symbolic-ref --short HEAD
 TASK-42
-git symbolic-ref --short HEAD: 37.212ms
 > git push origin TASK-42:TASK-42 -o merge_request.create
   -o merge_request.title='TASK-42' -o merge_request.target=main
 remote: View merge request for TASK-42:
