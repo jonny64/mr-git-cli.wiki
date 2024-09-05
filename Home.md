@@ -4,7 +4,7 @@
 
 In this document MR stands for both feature branch (ex.: a branch with name `TASK-42`) and associated merge request.
 
-If you're using gitlab only look for [glab cli](https://docs.gitlab.com/ee/editor_extensions/gitlab_cli) instead.
+If you're using single repo look for [glab cli](https://docs.gitlab.com/ee/editor_extensions/gitlab_cli) or [gh cli](https://cli.github.com) instead.
 
 # Installation
 ```
