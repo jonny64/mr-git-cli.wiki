@@ -34,8 +34,7 @@ To ssh://gitlab.company.local/jonny64/deploy-mr.git
 
 ## Merge task to integration branch
 ```
-$ mr TASK-42 test
-# TBD
+$ mr TASK-42 [#TBD to test]
 ```
 ## Aliasing
 ```
