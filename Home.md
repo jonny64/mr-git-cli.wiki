@@ -37,3 +37,8 @@ To ssh://gitlab.company.local/jonny64/deploy-mr.git
 $ mr TASK-42 test
 # TBD
 ```
+## Aliasing
+```
+echo "alias mr=deploy >>  ~/.bash_aliases
+source ~/.bash_aliases
+```
