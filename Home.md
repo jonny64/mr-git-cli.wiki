@@ -8,7 +8,7 @@ If you're using single repo look for [glab cli](https://docs.gitlab.com/ee/edito
 
 # Installation
 ```
-npm install -g deploy-mr@latest
+npm install -g mr-git-cli@latest
 ```
 
 # Usage
