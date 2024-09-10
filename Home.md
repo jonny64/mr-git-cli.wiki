@@ -41,7 +41,12 @@ To ssh://gitlab.company.local/jonny64/deploy-mr.git
 
 ## Merge task to integration branch
 ```
-$ mr TASK-42 [#TBD to test]
+$ mr TASK-42 to release #TBD 
+> git push origin TASK-42:TASK-42
+> git switch release
+> git merge origin/TASK-42
+> npm test
+> git push
 ```
 ## Aliasing
 ```
