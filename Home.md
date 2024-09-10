@@ -7,8 +7,15 @@ In this document MR stands for both feature branch (ex.: a branch with name `TAS
 If you're using single repo look for [glab cli](https://docs.gitlab.com/ee/editor_extensions/gitlab_cli) or [gh cli](https://cli.github.com) instead.
 
 # Installation
+
+`git --version` >= `2.36` and `node -v` >= `18.12` are required
+
 ```
 npm install -g mr-git-cli@latest
+```
+you can even try it without install:
+```
+npx mr-git-cli TASK-42
 ```
 
 # Usage
