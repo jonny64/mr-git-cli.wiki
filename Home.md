@@ -58,6 +58,9 @@ Create new branch 'TASK-42' from origin/main ? y
 > git switch --create --guess TASK-42
 # yuck yuck
 # git commit
+$ yuck-yuck
+remote: View merge request for TASK-42:
+remote:   https://gitlab.company.local/jonny64/deploy-mr/-/merge_requests/1
 $ yuck-yuck TASK-42 to production #TBD
 > git push origin TASK-42:TASK-42
 > git switch production
