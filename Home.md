@@ -50,6 +50,12 @@ $ mr TASK-42 to release #TBD
 ```
 ## Aliasing
 ```
-echo "alias mr=deploy >>  ~/.bash_aliases
-source ~/.bash_aliases
+$ echo "alias yuck-yuck=mr >>  ~/.bash_aliases
+$ source ~/.bash_aliases
+
+$ yuck-yuck TASK-42
+Create new branch 'TASK-42' from origin/main ? y
+# yuck yuck
+# git commit
+$ yuck-yuck TASK-42 to production
 ```
