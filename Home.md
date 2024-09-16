@@ -55,7 +55,13 @@ $ source ~/.bash_aliases
 
 $ yuck-yuck TASK-42
 Create new branch 'TASK-42' from origin/main ? y
+> git switch --create --guess TASK-42
 # yuck yuck
 # git commit
 $ yuck-yuck TASK-42 to production
+> git push origin TASK-42:TASK-42
+> git switch release
+> git merge origin/TASK-42
+> npm test
+> git push
 ```
