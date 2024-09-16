@@ -33,9 +33,9 @@ TASK-42
 > git push origin TASK-42:TASK-42 -o merge_request.create
   -o merge_request.title='TASK-42' -o merge_request.target=main
 remote: View merge request for TASK-42:
-remote:   https://gitlab.company.local/jonny64/deploy-mr/-/merge_requests/1
+remote:   https://gitlab.company.local/jonny64/mr-git-cli/-/merge_requests/1
 remote:
-To ssh://gitlab.company.local/jonny64/deploy-mr.git
+To ssh://gitlab.company.local/jonny64/mr-git-cli.git
  * [new branch]      TASK-42 -> TASK-42
 ```
 
@@ -60,7 +60,7 @@ Create new branch 'TASK-42' from origin/main ? y
 # git commit
 $ yuck-yuck
 remote: View merge request for TASK-42:
-remote:   https://gitlab.company.local/jonny64/deploy-mr/-/merge_requests/1
+remote:   https://gitlab.company.local/jonny64/mr-git-cli/-/merge_requests/1
 $ yuck-yuck TASK-42 to production #TBD
 > git push origin TASK-42:TASK-42
 > git switch production
