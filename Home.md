@@ -53,8 +53,8 @@ $ mr TASK-42 to release #TBD
 $ echo "alias yuck-yuck=mr >>  ~/.bash_aliases
 $ source ~/.bash_aliases
 
-$ yuck-yuck TASK-42
-Create new branch 'TASK-42' from origin/main ? y
+$ yuck-yuck TASK-42 from production
+Create new branch 'TASK-42' from origin/production ? y
 > git switch --create --guess TASK-42
 # yuck yuck
 # git commit
