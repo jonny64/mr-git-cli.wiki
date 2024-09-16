@@ -60,7 +60,7 @@ Create new branch 'TASK-42' from origin/main ? y
 # git commit
 $ yuck-yuck TASK-42 to production
 > git push origin TASK-42:TASK-42
-> git switch release
+> git switch production
 > git merge origin/TASK-42
 > npm test
 > git push
