@@ -67,7 +67,7 @@ Create new branch 'TASK-42' from origin/production ? y
 $ yuck-yuck
 remote: View merge request for TASK-42:
 remote:   https://gitlab.company.local/jonny64/mr-git-cli/-/merge_requests/1
-$ yuck-yuck TASK-42 to production #TBD
+$ yuck-yuck TASK-42 to production
 > git push origin TASK-42:TASK-42
 > git switch production
 > git merge origin/TASK-42
