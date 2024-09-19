@@ -21,9 +21,15 @@ npx mr-git-cli TASK-42
 # Usage
 ## Switch or create topic branch
 ```
-$ mr TASK-42 [#TBD from release]
-> git switch --create TASK-42
-Switched to a new branch 'TASK-42'
+$ mr TASK-42 from origin/release
+ > git fetch
+ > git switch --merge --guess TASK-4444
+Command failed: git switch --merge --guess TASK-4444
+fatal: invalid reference: TASK-4444
+
+Create new branch 'TASK-4444' from 'origin/release' [Y/n]?
+ > git switch --guess --merge --create TASK-4444 origin/release
+Switched to a new branch 'TASK-4444'
 ```
 ## Push and create merge request
 ```
@@ -41,11 +47,11 @@ To ssh://gitlab.company.local/jonny64/mr-git-cli.git
 
 ## Merge task to integration branch
 ```
-$ mr TASK-42 to release #TBD 
+$ mr TASK-42 to release
 > git push origin TASK-42:TASK-42
 > git switch release
 > git merge origin/TASK-42
-> npm test
+> npm test [#TBD]
 > git push
 ```
 ## Aliasing
