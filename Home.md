@@ -36,7 +36,7 @@ Switched to a new branch 'TASK-4444'
 $ mr
 > git symbolic-ref --short HEAD
 TASK-42
-> git push origin TASK-42:TASK-42 -o merge_request.create
+> git push --set-upstream origin TASK-42:TASK-42 -o merge_request.create
   -o merge_request.title='TASK-42 this is first commit message of branch' -o merge_request.target=main
 remote: View merge request for TASK-42:
 remote:   https://gitlab.company.local/jonny64/mr-git-cli/-/merge_requests/1
@@ -48,11 +48,11 @@ To ssh://gitlab.company.local/jonny64/mr-git-cli.git
 ## Merge task to integration branch
 ```
 $ mr TASK-42 to release
-> git push origin TASK-42:TASK-42
+> git push --set-upstream origin TASK-42:TASK-42
 > git switch release
 > git merge origin/TASK-42
 > npm test [#TBD]
-> git push
+> git push --set-upstream 
 ```
 ## Aliasing
 ```
@@ -68,9 +68,9 @@ $ yuck-yuck
 remote: View merge request for TASK-42:
 remote:   https://gitlab.company.local/jonny64/mr-git-cli/-/merge_requests/1
 $ yuck-yuck TASK-42 to production
-> git push origin TASK-42:TASK-42
+> git push --set-upstream origin TASK-42:TASK-42
 > git switch production
 > git merge origin/TASK-42
 > npm test
-> git push
+> git push --set-upstream 
 ```
