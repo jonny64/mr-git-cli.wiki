@@ -44,10 +44,24 @@ remote:
 To ssh://gitlab.company.local/jonny64/mr-git-cli.git
  * [new branch]      TASK-42 -> TASK-42
 ```
-### Set branch dependency for merge command
+### Set up branch cascade merge
+configure cascade merge for hotfix
 ```
-git config branch.master.mr-merge-after test,release [#TBD]
+git config --global branch.master.mr-merge-after test
 ```
+```
+$ mr hotfix to master
+> git push --set-upstream origin TASK-42:TASK-42
+> git switch test
+> git merge origin/hotfix
+> npm test [#TBD]
+> git push --set-upstream 
+> git switch master
+> git merge origin/hotfix
+> npm test [#TBD]
+> git push --set-upstream 
+```
+
 
 ## Merge task to integration branch
 ```
