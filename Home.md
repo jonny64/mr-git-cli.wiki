@@ -44,6 +44,10 @@ remote:
 To ssh://gitlab.company.local/jonny64/mr-git-cli.git
  * [new branch]      TASK-42 -> TASK-42
 ```
+### Set branch dependency for merge command
+```
+git config branch.master.mr-merge-after test,release
+```
 
 ## Merge task to integration branch
 ```
