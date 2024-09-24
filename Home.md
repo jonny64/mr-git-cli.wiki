@@ -53,7 +53,7 @@ $ mr TASK-42 to release
 ```
 
 ### Set up branch cascade merge
-configure cascade merge for hotfix
+you did test the hotfix, right? let's configure cascade merge for hotfix
 ```
 # use comma for multiple branches, e.g.
 #   git config --global branch.master.mr-merge-after test,release
