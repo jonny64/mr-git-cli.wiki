@@ -1,4 +1,4 @@
-Git is hard. Branching is hard.
+Git is hard. Branching is hard. Write code, not git commands.
 
 `mr` is a cli tool designed to automate routine git branch flow, such as deploying a feature branch across a complex multi-branch workflow.
 
