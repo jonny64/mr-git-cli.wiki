@@ -60,6 +60,7 @@ configure cascade merge for hotfix
 # use comma for multiple branches, e.g.
 #   git config --global branch.master.mr-merge-after test,release
 # will confirm merge to test first, then release, then master (target branch) at last
+# use either --global or local setting per repository clone
 git config --global branch.master.mr-merge-after test
 ```
 ```
