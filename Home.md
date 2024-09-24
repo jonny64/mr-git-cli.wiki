@@ -78,18 +78,19 @@ $ mr hotfix to master
 
 ## Aliasing
 ```
-$ echo "alias yuck-yuck=mr >>  ~/.bash_aliases
+$ echo "alias task=mr >>  ~/.bash_aliases
+$ echo "alias deploy=mr >>  ~/.bash_aliases
 $ source ~/.bash_aliases
 
-$ yuck-yuck TASK-42 from production
+$ task TASK-42 from production
 Create new branch 'TASK-42' from origin/production ? y
 > git switch --create --guess TASK-42
 # yuck yuck
 # git commit
-$ yuck-yuck
+$ deploy
 remote: View merge request for TASK-42:
 remote:   https://gitlab.company.local/jonny64/mr-git-cli/-/merge_requests/1
-$ yuck-yuck TASK-42 to production
+$ deploy TASK-42 to production
 > git push --set-upstream origin TASK-42:TASK-42
 > git switch production
 > git merge origin/TASK-42
