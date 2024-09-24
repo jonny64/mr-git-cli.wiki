@@ -46,7 +46,7 @@ To ssh://gitlab.company.local/jonny64/mr-git-cli.git
 ```
 ### Set branch dependency for merge command
 ```
-git config branch.master.mr-merge-after test,release
+git config branch.master.mr-merge-after test,release [#TBD]
 ```
 
 ## Merge task to integration branch
