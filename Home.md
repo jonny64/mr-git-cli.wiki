@@ -44,6 +44,16 @@ remote:
 To ssh://gitlab.company.local/jonny64/mr-git-cli.git
  * [new branch]      TASK-42 -> TASK-42
 ```
+## Merge task to integration branch
+```
+$ mr TASK-42 to release
+> git push --set-upstream origin TASK-42:TASK-42
+> git switch release
+> git merge origin/TASK-42
+> npm test [#TBD]
+> git push --set-upstream 
+```
+
 ### Set up branch cascade merge
 configure cascade merge for hotfix
 ```
@@ -62,16 +72,6 @@ $ mr hotfix to master
 > git push --set-upstream 
 ```
 
-
-## Merge task to integration branch
-```
-$ mr TASK-42 to release
-> git push --set-upstream origin TASK-42:TASK-42
-> git switch release
-> git merge origin/TASK-42
-> npm test [#TBD]
-> git push --set-upstream 
-```
 ## Aliasing
 ```
 $ echo "alias yuck-yuck=mr >>  ~/.bash_aliases
