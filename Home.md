@@ -22,14 +22,14 @@ npx mr-git-cli TASK-42
 ## Switch or create topic branch
 ```
 $ mr TASK-42 from origin/release
- > git fetch
- > git switch --merge --guess TASK-4444
-Command failed: git switch --merge --guess TASK-4444
-fatal: invalid reference: TASK-4444
-
 Create new branch 'TASK-4444' from 'origin/release' [Y/n]?
+ > git fetch
  > git switch --guess --merge --create TASK-4444 origin/release
 Switched to a new branch 'TASK-4444'
+$ mr release
+ > git switch --merge --guess release
+$ mr TASK-42 
+ > git switch --merge --guess TASK-42
 ```
 ## Push and create merge request
 ```
