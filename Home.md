@@ -23,6 +23,7 @@ npx mr-git-cli TASK-42
 # Usage
 ## Switch or create topic branch
 ```
+# you can omit 'from' part: default repo branch will be detected 
 $ mr TASK-42 from origin/release
 Create new branch 'TASK-4444' from 'origin/release' [Y/n]?
  > git fetch
@@ -35,6 +36,7 @@ $ mr TASK-42
 ```
 ## Push and create merge request
 ```
+# you can run merge (see below) at once: it will push as first step
 $ mr
 > git push --set-upstream origin TASK-42:TASK-42 -o merge_request.create
   -o merge_request.title='TASK-42 this is first commit message of branch' -o merge_request.target=main
