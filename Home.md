@@ -36,8 +36,6 @@ $ mr TASK-42
 ```
 ## Push and create merge request
 ```
-# you can run merge (see below) at once: it will push as first step
-# gitlab remote is detected by url and push options are added as needed 
 $ mr
 > git push --set-upstream origin TASK-42:TASK-42 -o merge_request.create
   -o merge_request.title='TASK-42 this is first commit message of branch' -o merge_request.target=main
@@ -46,6 +44,8 @@ remote:   https://gitlab.local/jonny64/mr-git-cli/-/merge_requests/1
 remote:
 To ssh://gitlab.local/jonny64/mr-git-cli.git
  * [new branch]      TASK-42 -> TASK-42
+# you can run merge (see below) at once: it will push as first step
+# gitlab presence is detected by remote url and push options are added as needed 
 ```
 ### Set up test command
 ```
