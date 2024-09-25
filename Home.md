@@ -23,7 +23,6 @@ npx mr-git-cli TASK-42
 # Usage
 ## Switch or create topic branch
 ```
-# you can omit 'from' part: default repo branch will be detected 
 $ mr TASK-42 from origin/release
 Create new branch 'TASK-4444' from 'origin/release' [Y/n]?
  > git fetch
@@ -33,6 +32,7 @@ $ mr release
  > git switch --merge --guess release
 $ mr TASK-42 
  > git switch --merge --guess TASK-42
+# you can omit 'from' part: default repo branch will be detected 
 ```
 ## Push and create merge request
 ```
@@ -47,35 +47,42 @@ remote:
 To ssh://gitlab.company.local/jonny64/mr-git-cli.git
  * [new branch]      TASK-42 -> TASK-42
 ```
+### Set up test command
+```
+# this will run before any branch push
+$ git config mr.test 'npm test'
+# you can clear it this way
+$ git config --unset mr.test
+```
 ## Merge task to integration branch
 ```
 $ mr TASK-42 to release
 > git push --set-upstream origin TASK-42:TASK-42
 > git switch release
 > git merge origin/TASK-42
-> npm test [#TBD]
+> npm test
 > git push --set-upstream 
 ```
 
 ### Set up branch cascade merge
 you did test the hotfix, right? let's configure cascade merge for hotfix
 ```
+git config --global branch.master.mr-merge-after test
 # use comma for multiple branches, e.g.
 #   git config --global branch.master.mr-merge-after test,release
 # will confirm merge to test first, then release, then master (target branch) at last
 # use either --global or local setting per repository clone
-git config --global branch.master.mr-merge-after test
 ```
 ```
 $ mr hotfix to master
 > git push --set-upstream origin TASK-42:TASK-42
 > git switch test
 > git merge origin/hotfix
-> npm test [#TBD]
+> npm test
 > git push --set-upstream 
 > git switch master
 > git merge origin/hotfix
-> npm test [#TBD]
+> npm test
 > git push --set-upstream 
 ```
 
@@ -92,7 +99,7 @@ Create new branch 'TASK-42' from origin/production ? y
 # git commit
 $ deploy
 remote: View merge request for TASK-42:
-remote:   https://gitlab.company.local/jonny64/mr-git-cli/-/merge_requests/1
+remote:   https://gitlab.local/jonny64/mr-git-cli/-/merge_requests/1
 $ deploy TASK-42 to production
 > git push --set-upstream origin TASK-42:TASK-42
 > git switch production
