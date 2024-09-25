@@ -42,9 +42,9 @@ $ mr
 > git push --set-upstream origin TASK-42:TASK-42 -o merge_request.create
   -o merge_request.title='TASK-42 this is first commit message of branch' -o merge_request.target=main
 remote: View merge request for TASK-42:
-remote:   https://gitlab.company.local/jonny64/mr-git-cli/-/merge_requests/1
+remote:   https://gitlab.local/jonny64/mr-git-cli/-/merge_requests/1
 remote:
-To ssh://gitlab.company.local/jonny64/mr-git-cli.git
+To ssh://gitlab.local/jonny64/mr-git-cli.git
  * [new branch]      TASK-42 -> TASK-42
 ```
 ### Set up test command
