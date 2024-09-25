@@ -67,7 +67,7 @@ $ mr TASK-42 to release
 ### Set up branch cascade merge
 you did test the hotfix, right? let's configure cascade merge for hotfix
 ```
-git config --global branch.master.mr-merge-after test
+$ git config --global branch.master.mr-merge-after test
 # use comma for multiple branches, e.g.
 #   git config --global branch.master.mr-merge-after test,release
 # will confirm merge to test first, then release, then master (target branch) at last
