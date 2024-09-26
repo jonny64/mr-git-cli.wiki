@@ -43,7 +43,7 @@ remote:
 To ssh://gitlab.local/jonny64/mr-git-cli.git
  * [new branch]      TASK-42 -> TASK-42
 # you can run merge (see below) at once: it will push as first step
-# gitlab presence is detected by remote url and push options are added as needed 
+# gitlab presence is detected by 'git remote' url and push options are added as needed 
 ```
 ### Set up test command
 ```
