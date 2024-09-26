@@ -8,12 +8,12 @@
 
 # Installation
 
-`git --version` >= `2.36` and `node -v` >= `18.12` are required
+`git --version` >= `2.36` and `node -v` >= `18.12` are required; why - this is my dev stack
 
 ```
 npm install -g mr-git-cli@latest
 ```
-you can even try it without install:
+try it without install:
 ```
 npx mr-git-cli TASK-42
 ```
