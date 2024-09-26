@@ -1,12 +1,10 @@
-Git is hard. Branching is hard. Write code, not git commands.
+[Git](https://git-scm.com/book/en/v2) is hard. [Branching](https://www.atlassian.com/git/tutorials/comparing-workflows) is hard. Write code, not git commands.
 
 `mr` is a cli tool designed to automate routine git branch flow, such as deploying a feature branch across a complex multi-branch workflow.
 
-`MR` stands for [Merge Request](https://docs.gitlab.com/ee/user/project/merge_requests) (GitLab) or [Pull Request](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests) (GitHub).
+`MR` stands for [Merge Request](https://docs.gitlab.com/ee/user/project/merge_requests) (GitLab) or [Pull Request](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests) (GitHub). Here MR stands for branch (ex.: a branch with name `TASK-42`).
 
-In this document MR stands for both feature branch (ex.: a branch with name `TASK-42`) and associated merge request.
-
-If you're using single repo look for [glab cli](https://docs.gitlab.com/ee/editor_extensions/gitlab_cli) or [gh cli](https://cli.github.com) instead.
+`mr` was written to be as git hosting agnostic as possible. If you're ok with some setting up use [glab cli](https://docs.gitlab.com/ee/editor_extensions/gitlab_cli) or [gh cli](https://cli.github.com) instead.
 
 # Installation
 
