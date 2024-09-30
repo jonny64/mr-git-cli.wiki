@@ -75,7 +75,22 @@ $ git config --global branch.master.mr-merge-after test
 ```
 ```
 $ mr hotfix to master
-> git push --set-upstream origin TASK-42:TASK-42
+ > git push --set-upstream origin hotfix:hotfix
+Everything up-to-date
+
+Ok, here is the plan:
+  git switch test
+  git merge origin/hotfix
+  npm test
+  git push --set-upstream 
+  git switch master
+  git merge origin/hotfix
+  npm test
+  git push --set-upstream 
+  git checkout hotfix
+
+Proceed [Y/n]?
+
 > git switch test
 > git merge origin/hotfix
 > npm test
