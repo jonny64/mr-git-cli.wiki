@@ -69,9 +69,11 @@ you did test the hotfix, right? let's configure cascade merge for hotfix
 ```
 $ git config --global branch.master.mr-merge-after test
 # use comma for multiple branches, e.g.
-#   git config --global branch.master.mr-merge-after test,release
-# will confirm merge to test first, then release, then master (target branch) at last
+#   git config --global branch.master.mr-merge-after test
+# will confirm merge to test first, then master (target branch) at last
 # use either --global or local setting per repository clone
+# you can use comma to separate multiple branches
+#   git config --global branch.release.mr-merge-after test,master
 ```
 ```
 $ mr hotfix to master
