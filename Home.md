@@ -42,10 +42,11 @@ remote:   https://gitlab.local/jonny64/mr-git-cli/-/merge_requests/1
 remote:
 To ssh://gitlab.local/jonny64/mr-git-cli.git
  * [new branch]      TASK-42 -> TASK-42
+# it is implied that for each task branch a merge request should be created
 # you can run merge (see below) at once: it will push as first step
 # gitlab presence is detected by 'git remote' url and push options are added as needed
-# next time you use 'mr', it checks 'git config branch.TASK-mr.description'
-# if 'mr' already exists, it does nothing
+# next time you use 'mr', it checks 'git config branch.TASK-mr.description' and if 'mr' already exists, it does nothing
+# if branch is already pushed, it does nothing
 ```
 ### Set up test command
 ```
