@@ -8,7 +8,9 @@
 
 # Installation
 
-[`git --version` >= `2.36`](https://git-scm.com/downloads) and [`node -v`](https://nodejs.org/en/download/package-manager/current) >= `18.12` are required; why - this is my dev stack
+* [`node -v`](https://nodejs.org/en/download/package-manager/current) >= `18.12`
+* [`git --version` >= `2.23`](https://git-scm.com/downloads)
+  * `git --version >= 2.11.0` fallback added since `mr-git cli 0.1.0`
 
 ```
 npm install -g mr-git-cli@latest
