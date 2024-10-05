@@ -1,4 +1,4 @@
-[Git](https://git-scm.com/book/en/v2) is hard. [Git workflows](https://www.atlassian.com/git/tutorials/comparing-workflows) are complex. Write code, not git commands, deploy it in a flash.
+[Git](https://git-scm.com/book/en/v2) is hard. [Git workflows](https://www.atlassian.com/git/tutorials/comparing-workflows) are complex. Write code, not git commands, deploy it in a flash. Learn later.
 
 <img float=right width=300 src="https://static.tildacdn.com/tild3835-3666-4634-b036-386464303665/photo_2022-09-07_11-.jpg?v20241001" />
 
@@ -11,7 +11,7 @@
 # Installation
 
 * [`node -v`](https://nodejs.org/en/download/package-manager/current) >= `18.12`
-* [`git --version` >= `2.23`](https://git-scm.com/downloads)
+* [`git --version`](https://git-scm.com/downloads) >= `2.23`
   * `git --version >= 2.11.0` fallback added since `mr-git-cli 0.1.0`
 
 ```
