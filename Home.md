@@ -39,6 +39,7 @@ $ mr TASK-42
 ## Push and create merge request
 ```
 $ mr
+> npm test
 > git push --set-upstream origin TASK-42:TASK-42 -o merge_request.create
   -o merge_request.title='TASK-42 this is first commit message of branch' -o merge_request.target=main
 remote: View merge request for TASK-42:
