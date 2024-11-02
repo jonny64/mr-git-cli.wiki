@@ -1,4 +1,4 @@
-[Git](https://git-scm.com/book/en/v2) is hard. [Git workflows](https://www.atlassian.com/git/tutorials/comparing-workflows) are complex. Write code, not git commands, deploy it in a flash. Learn later.
+[Git](https://git-scm.com/book/en/v2) is hard. [Git workflows](https://gitlab.com/gitlab-org/gitlab/-/issues/14595) are complex. Write code, not git commands, deploy it in a flash. Learn later.
 
 <img float=right width=300 src="https://static.tildacdn.com/tild3835-3666-4634-b036-386464303665/photo_2022-09-07_11-.jpg?v20241001" />
 
