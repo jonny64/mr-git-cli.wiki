@@ -25,16 +25,23 @@ npx mr-git-cli TASK-42
 # Usage
 ## Switch or create topic branch
 ```
-$ mr TASK-42 from origin/release
-Create new branch 'TASK-4444' from 'origin/release' [Y/n]?
+# create branch (press Enter to accept)
+$ mr TASK-42
+# default repo branch will be detected 
+Create new branch 'TASK-4444' from 'origin/main' [Y/n]?
  > git fetch
- > git switch --guess --merge --create TASK-4444 origin/release
+ > git switch --guess --merge --create TASK-4444 origin/main
 Switched to a new branch 'TASK-4444'
+
+# add 'from' to specify any parent branch
+$ mr r43 from origin/release
+
+# switch branch
 $ mr release
  > git switch --merge --guess release
 $ mr TASK-42 
  > git switch --merge --guess TASK-42
-# you can omit 'from' part: default repo branch will be detected 
+
 ```
 ## Push and create merge request
 ```
