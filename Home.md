@@ -44,6 +44,7 @@ $ mr TASK-42
 
 ```
 ## Push and create merge request
+if you are using gitlab you can create gitlab merge request from command line using [push options](https://docs.gitlab.com/ee/topics/git/commit.html#push-options-for-merge-requests)
 ```
 $ mr
 > npm test
@@ -54,12 +55,18 @@ remote:   https://gitlab.local/jonny64/mr-git-cli/-/merge_requests/1
 remote:
 To ssh://gitlab.local/jonny64/mr-git-cli.git
  * [new branch]      TASK-42 -> TASK-42
-# it is implied that for each task branch a merge request should be created
-# you can run merge (see below) at once: it will push as first step
-# gitlab presence is detected by 'git remote' url and push options are added as needed
-# next time you use 'mr', it checks 'git config branch.TASK-mr.description' and if 'mr' already exists, it does nothing
-# if branch is already pushed, it does nothing
 ```
+Gitlab presence is detected by 'git remote' url and push options are added as needed:
+* first commit message of `git log --reverse --pretty=format:%s master..TASK-42` is added as MR title
+* leading digits of such title are converted to format TASK-42 to create [external issue tracker link](https://docs.gitlab.com/ee/user/project/integrations/custom_issue_tracker.html#reference-issues-in-a-custom-issue-tracker) in merge request title
+* merge request target is set as `git config branch.TASK-42.mr-target`
+
+Next time you use 'mr', it checks 'git config branch.TASK-42.description' and if it is non empty, it does nothing to prevent duplicate merge request.
+
+If branch is already pushed, gitlab push option does nothing. You can recreate merge request at same branch: `git push origin :TASK-42`.
+
+You can run merge (see below) at once: it will push as first step
+
 ### Set up test command
 ```
 # this will run before any branch push
