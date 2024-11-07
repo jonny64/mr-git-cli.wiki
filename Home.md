@@ -9,7 +9,6 @@
 `mr` was written to be as git hosting agnostic as possible. If you're ok with some setting up use [glab cli](https://docs.gitlab.com/ee/editor_extensions/gitlab_cli) or [gh cli](https://cli.github.com) instead.
 
 # Installation
-
 * [`node -v`](https://nodejs.org/en/download/package-manager/current) >= `18.12`
 * [`git --version`](https://git-scm.com/downloads) >= `2.23`
   * `git --version >= 2.11.0` fallback added since `mr-git-cli 0.1.0`
@@ -72,7 +71,7 @@ Typical workflow:
 * CI send you an email about broken pipeline
 * you should fix it. NOW.
 
-With `mr`:
+`mr` applies the [shift-left](https://en.wikipedia.org/wiki/Shift-left_testing) principle:
 * a developer commits broken tests
 * a developer can't push: `mr` run tests BEFORE branch push
 * a developer has time to fix it 
