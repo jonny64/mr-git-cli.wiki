@@ -76,14 +76,14 @@ Typical workflow:
 With `mr`:
 * a developer commits broken tests
 * a developer can't push: `mr` run tests BEFORE branch push
-* a developer have time to fix it 
+* a developer has time to fix it 
 
-To set up command to run before any branch push
+`mr` will run this command BEFORE any branch push (topic or integration):
 ```
 $ git config mr.test 'npm test'
-# you can clear it this way
-$ git config --unset mr.test
 ```
+you can clear any config value via `git config --unset`
+
 ## Merge task to integration branch
 ```
 $ mr TASK-42 to release
