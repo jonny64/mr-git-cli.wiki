@@ -95,6 +95,12 @@ $ mr TASK-42 to release
 ```
 
 ### Set up branch cascade merge
+Typical workflow:
+* merge to one integration branch
+* merge to another integration branch
+* merge to `main`
+* everything that goes to main should already be merged into another integration branch.
+To config those dependencies:
 ```
 $ git config --global branch.master.mr-merge-after test
 # use comma for multiple branches, e.g.
@@ -104,6 +110,9 @@ $ git config --global branch.master.mr-merge-after test
 # you can use comma to separate multiple branches
 #   git config --global branch.release.mr-merge-after test,master
 ```
+`mr` 
+* checks if branch was already merged via `git log --oneline origin/master..origin/srcBranch`
+* produce merge commands for all dependent branches
 ```
 $ mr hotfix to master
  > git push --set-upstream origin hotfix:hotfix
