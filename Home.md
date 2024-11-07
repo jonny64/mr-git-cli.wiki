@@ -24,7 +24,7 @@ npx mr-git-cli TASK-42
 
 # Usage
 ## Switch or create topic branch
-```
+```sh
 # create branch (press Enter to accept)
 $ mr TASK-42
 # default repo branch will be detected 
@@ -41,11 +41,10 @@ $ mr release
  > git switch --merge --guess release
 $ mr TASK-42 
  > git switch --merge --guess TASK-42
-
 ```
 ## Push and create merge request
 if you are using gitlab you can create gitlab merge request from command line using [push options](https://docs.gitlab.com/ee/topics/git/commit.html#push-options-for-merge-requests)
-```
+```sh
 $ mr
 > npm test
 > git push --set-upstream origin TASK-42:TASK-42 -o merge_request.create
@@ -79,13 +78,13 @@ With `mr`:
 * a developer has time to fix it 
 
 `mr` will run this command BEFORE any branch push (topic or integration):
-```
+```sh
 $ git config mr.test 'npm test'
 ```
 you can clear any config value via `git config --unset`
 
 ## Merge task to integration branch
-```
+```sh
 $ mr TASK-42 to release
 > git push --set-upstream origin TASK-42:TASK-42
 > git switch release
@@ -101,7 +100,7 @@ Typical workflow:
 * merge to `main`
 * everything that goes to `main` should already be merged to preceding branches in this exact order.
 To configure those dependencies:
-```
+```sh
 $ git config --global branch.main.mr-merge-after test,premain
 ```
 will confirm merge to test first, then premain, then main (target branch) at last (order matters).
@@ -110,7 +109,7 @@ use either `--global` or `--local` setting per repository clone, see `git config
 `mr` 
 * checks if branch was already merged via `git log --oneline origin/master..origin/srcBranch`
 * produce merge commands for all dependent branches
-```
+```sh
 $ mr hotfix to master
  > git push --set-upstream origin hotfix:hotfix
 Everything up-to-date
@@ -139,9 +138,9 @@ Proceed [Y/n]?
 ```
 
 ## Aliasing
-```
-$ echo "alias task=mr >>  ~/.bash_aliases
-$ echo "alias deploy=mr >>  ~/.bash_aliases
+```sh
+$ echo "alias task=mr" >>  ~/.bash_aliases
+$ echo "alias deploy=mr" >>  ~/.bash_aliases
 $ source ~/.bash_aliases
 
 $ task TASK-42 from production
