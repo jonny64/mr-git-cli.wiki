@@ -87,6 +87,7 @@ you can use `pre` and `post` [scripts](https://docs.npmjs.com/cli/v10/using-npm/
 * `pretest` for static analysis scan
 * `test` to run tests
 * `posttest` for security scans
+
 now `npm test` will run all checks in this exact order
 
 ## Merge task to integration branch
