@@ -83,6 +83,12 @@ $ git config mr.test 'npm test'
 ```
 you can clear any config value via `git config --unset`
 
+you can use `pre` and `post` [scripts](https://docs.npmjs.com/cli/v10/using-npm/scripts) to group all your checks in one command, ex.:
+* `pretest` for static analysis scan
+* `test` to run tests
+* `posttest` for security scans
+now `npm test` will run all checks in this exact order
+
 ## Merge task to integration branch
 ```sh
 $ mr TASK-42 to release
