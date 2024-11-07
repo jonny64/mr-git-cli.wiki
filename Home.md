@@ -96,20 +96,17 @@ $ mr TASK-42 to release
 
 ### Set up branch cascade merge
 Typical workflow:
-* merge to one integration branch
-* merge to another integration branch
+* merge to one integration branch (ex: `test`)
+* merge to another integration branch (ex: `premain`)
 * merge to `main`
-* everything that goes to main should already be merged into another integration branch.
-To config those dependencies:
+* everything that goes to `main` should already be merged to preceding branches in this exact order.
+To configure those dependencies:
 ```
-$ git config --global branch.master.mr-merge-after test
-# use comma for multiple branches, e.g.
-#   git config --global branch.master.mr-merge-after test
-# will confirm merge to test first, then master (target branch) at last
-# use either --global or local setting per repository clone
-# you can use comma to separate multiple branches
-#   git config --global branch.release.mr-merge-after test,master
+$ git config --global branch.main.mr-merge-after test,premain
 ```
+will confirm merge to test first, then premain, then main (target branch) at last (order matters).
+
+use either `--global` or `--local` setting per repository clone, see `git config` [reference](https://git-scm.com/docs/git-config#FILES)
 `mr` 
 * checks if branch was already merged via `git log --oneline origin/master..origin/srcBranch`
 * produce merge commands for all dependent branches
