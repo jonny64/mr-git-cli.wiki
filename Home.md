@@ -56,20 +56,30 @@ remote:
 To ssh://gitlab.local/jonny64/mr-git-cli.git
  * [new branch]      TASK-42 -> TASK-42
 ```
-Gitlab presence is detected by 'git remote' url and push options are added as needed:
+Gitlab presence is detected by 'git remote' url and push options are added to `git push` to create merge request:
 * first commit message of `git log --reverse --pretty=format:%s master..TASK-42` is added as MR title
 * leading digits of such title are converted to format TASK-42 to create [external issue tracker link](https://docs.gitlab.com/ee/user/project/integrations/custom_issue_tracker.html#reference-issues-in-a-custom-issue-tracker) in merge request title
 * merge request target is set as `git config branch.TASK-42.mr-target`
-
-Next time you use 'mr', it checks 'git config branch.TASK-42.description' and if it is non empty, it does nothing to prevent duplicate merge request.
+* `git config branch.TASK-42.description` is set to prevent duplicates:
+  * next time you use 'mr', it checks `git config branch.TASK-42.description` and if it is non empty, it does nothing to prevent duplicate merge request.
 
 If branch is already pushed, gitlab push option does nothing. You can recreate merge request at same branch: `git push origin :TASK-42`.
 
 You can run merge (see below) at once: it will push as first step
 
 ### Set up test command
+Typical workflow:
+* a developer commits broken tests
+* CI send you an email about broken pipeline
+* you should fix it. NOW.
+
+With `mr`:
+* a developer commits broken tests
+* a developer can't push: `mr` run tests BEFORE branch push
+* a developer have time to fix it 
+
+To set up command to run before any branch push
 ```
-# this will run before any branch push
 $ git config mr.test 'npm test'
 # you can clear it this way
 $ git config --unset mr.test
@@ -85,7 +95,6 @@ $ mr TASK-42 to release
 ```
 
 ### Set up branch cascade merge
-you did test the hotfix, right? let's configure cascade merge for hotfix
 ```
 $ git config --global branch.master.mr-merge-after test
 # use comma for multiple branches, e.g.
