@@ -59,7 +59,7 @@ To ssh://gitlab.local/jonny64/mr-git-cli.git
 Gitlab presence is detected by 'git remote' url and push options are added to `git push` to create merge request:
 * first commit message of `git log --reverse --pretty=format:%s master..TASK-42` is added as MR title
 * leading digits of such title are converted to format TASK-42 to create [external issue tracker link](https://docs.gitlab.com/ee/user/project/integrations/custom_issue_tracker.html#reference-issues-in-a-custom-issue-tracker) in merge request title
-* merge request target is set as `git config branch.TASK-42.mr-target`
+* merge request target is set as `git config branch.TASK-42.mr-target` (was set when `mr` created branch)
 * `git config branch.TASK-42.description` is set to prevent duplicates:
   * next time you use 'mr', it checks `git config branch.TASK-42.description` and if it is non empty, it does nothing to prevent duplicate merge request.
 
