@@ -78,7 +78,8 @@ Typical workflow:
 
 `mr` will run this command BEFORE any branch push (topic or integration):
 ```sh
-$ git config mr.test 'npm test'
+$ git config mr.test 'npm test'   # for code repo
+$ git config mr.test 'yamllint .' # for ci repo
 ```
 you can clear any config value via `git config --unset`
 
