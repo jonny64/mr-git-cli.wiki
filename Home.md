@@ -98,6 +98,9 @@ $ mr TASK-42 to release
 > git merge origin/TASK-42
 > npm test
 > git push --set-upstream 
+
+# merge current git branch to release
+$ mr to release
 ```
 
 ### Set up branch cascade merge
