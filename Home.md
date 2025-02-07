@@ -1,4 +1,4 @@
-[Git](https://git-scm.com/docs/everyday) is hard. [Git workflows](https://gitlab.com/gitlab-org/gitlab/-/issues/14595) are complex. Write code, not git commands, deploy it in a flash. Learn later.
+[Git](https://git-scm.com/docs/everyday) is hard. [Git workflows](https://gitlab.com/gitlab-org/gitlab/-/issues/14595) are complex. CI [is dead](https://www.yegor256.com/2014/10/08/continuous-integration-is-dead.html). Write code, not git commands, test and deploy it in a flash. Learn later.
 
 <img float=right width=300 src="https://static.tildacdn.com/tild3835-3666-4634-b036-386464303665/photo_2022-09-07_11-.jpg?v20241001" />
 
