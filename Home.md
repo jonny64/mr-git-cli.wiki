@@ -1,4 +1,4 @@
-[Git](https://git-scm.com/docs/everyday) is hard. [Git workflows](https://gitlab.com/gitlab-org/gitlab/-/issues/14595) are complex. CI [is dead](https://www.yegor256.com/2014/10/08/continuous-integration-is-dead.html). Write code, not git commands, test and deploy it in a flash. Learn later.
+[Git](https://git-scm.com/docs/everyday) is hard. [Git workflows](https://gitlab.com/gitlab-org/gitlab/-/issues/14595) are complex. Write code, not git commands, test and deploy it in a flash. Learn later.
 
 <img float=right width=300 src="https://static.tildacdn.com/tild3835-3666-4634-b036-386464303665/photo_2022-09-07_11-.jpg?v20241001" />
 
@@ -61,7 +61,9 @@ Gitlab presence is detected by 'git remote' url and push options are added to `g
 * `git config branch.TASK-42.description` is set to prevent duplicates:
   * next time you use 'mr', it checks `git config branch.TASK-42.description` and if it is non empty, it does nothing to prevent duplicate merge request.
 
-If branch is already pushed, gitlab push option does nothing. You can recreate merge request at same branch: `git push origin :TASK-42`.
+If branch is already pushed, gitlab push options do nothing. If there is no merge request you can create it
+* either via UI
+* or just delete branch and re-create it with `mr`: `git push origin --delete TASK-42 && mr`.
 
 You can run merge (see below) at once: it will push as first step
 
@@ -82,13 +84,6 @@ $ git config mr.test 'npm test'   # for code repo
 $ git config mr.test 'yamllint .' # for ci repo
 ```
 you can clear any config value via `git config --unset`
-
-you can use `pre` and `post` [scripts](https://docs.npmjs.com/cli/v10/using-npm/scripts) to group all your checks in one command, ex.:
-* `pretest` for static analysis scan
-* `test` to run tests
-* `posttest` for security scans
-
-now `npm test` will run all checks in this exact order
 
 ## Merge task to integration branch
 ```sh
