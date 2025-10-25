@@ -1,12 +1,12 @@
-[Git](https://git-scm.com/docs/everyday) is hard. [Git workflows](https://gitlab.com/gitlab-org/gitlab/-/issues/14595) are complex. Write code, not git commands, test and deploy it in a flash. Learn later.
+[Git](https://git-scm.com/docs/everyday) is hard. [Git workflows](https://gitlab.com/gitlab-org/gitlab/-/issues/14595) are complex. Write code, not git commands. Test and deploy in a flash. Learn later.
 
 <img float=right width=300 src="https://static.tildacdn.com/tild3835-3666-4634-b036-386464303665/photo_2022-09-07_11-.jpg?v20241001" />
 
-`mr` is a cli tool designed to automate routine git branch flow, such as deploying a feature branch across a complex multi-branch workflow.
+`mr` is a CLI tool designed to automate routine git branch flow, such as deploying a feature branch across a complex multi-branch workflow.
 
 `MR` stands for [Merge Request](https://docs.gitlab.com/ee/user/project/merge_requests) (GitLab) or [Pull Request](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests) (GitHub). Here MR stands for branch (ex.: a branch with name `TASK-42`).
 
-`mr` was written to be as git hosting agnostic as possible. If you're ok with some setting up use [glab cli](https://docs.gitlab.com/ee/editor_extensions/gitlab_cli) or [gh cli](https://cli.github.com) instead.
+`mr` was written to be as git hosting agnostic as possible. If you're ok with some setup, use [glab cli](https://docs.gitlab.com/ee/editor_extensions/gitlab_cli) or [gh cli](https://cli.github.com) instead.
 
 # Installation
 * [`node -v`](https://nodejs.org/en/download/package-manager/current) >= `18.12`
@@ -16,7 +16,7 @@
 ```
 npm install -g mr-git-cli@latest
 ```
-try it without install:
+Try it without installing:
 ```
 npx mr-git-cli TASK-42
 ```
@@ -26,7 +26,7 @@ npx mr-git-cli TASK-42
 ```sh
 # create branch (press Enter to accept)
 $ mr TASK-42
-# default repo branch will be detected 
+# the default repo branch will be detected 
 Create new branch 'TASK-4444' from 'origin/main' [Y/n]?
  > git fetch
  > git switch --guess --merge --create TASK-4444 origin/main
@@ -42,7 +42,7 @@ $ mr TASK-42
  > git switch --merge --guess TASK-42
 ```
 ## Push and create merge request
-if you are using gitlab you can create gitlab merge request from command line using [push options](https://docs.gitlab.com/ee/topics/git/commit.html#push-options-for-merge-requests)
+If you are using GitLab, you can create a GitLab merge request from the command line using [push options](https://docs.gitlab.com/ee/topics/git/commit.html#push-options-for-merge-requests)
 ```sh
 $ mr
 > npm test
@@ -54,36 +54,36 @@ remote:
 To ssh://gitlab.local/jonny64/mr-git-cli.git
  * [new branch]      TASK-42 -> TASK-42
 ```
-Gitlab presence is detected by 'git remote' url and push options are added to `git push` to create merge request:
-* first commit message of `git log --reverse --pretty=format:%s master..TASK-42` is added as MR title
-* leading digits of such title are converted to format TASK-42 to create [external issue tracker link](https://docs.gitlab.com/ee/user/project/integrations/custom_issue_tracker.html#reference-issues-in-a-custom-issue-tracker) in merge request title
-* merge request target is set as `git config branch.TASK-42.mr-target` (was set when `mr` created branch)
+GitLab presence is detected by the 'git remote' URL and push options are added to `git push` to create a merge request:
+* the first commit message of `git log --reverse --pretty=format:%s master..TASK-42` is added as the MR title
+* leading digits of such title are converted to the format TASK-42 to create an [external issue tracker link](https://docs.gitlab.com/ee/user/project/integrations/custom_issue_tracker.html#reference-issues-in-a-custom-issue-tracker) in the merge request title
+* merge request target is set as `git config branch.TASK-42.mr-target` (was set when `mr` created the branch)
 * `git config branch.TASK-42.description` is set to prevent duplicates:
-  * next time you use 'mr', it checks `git config branch.TASK-42.description` and if it is non empty, it does nothing to prevent duplicate merge request.
+  * next time you use `mr`, it checks `git config branch.TASK-42.description` and if it is non-empty, it does nothing to prevent duplicate merge requests.
 
-If branch is already pushed, gitlab push options do nothing. If there is no merge request you can create it
-* either via UI
-* or just delete branch and re-create it with `mr`: `git push origin --delete TASK-42 && mr`.
+If the branch is already pushed, GitLab push options do nothing. If there is no merge request, you can create it:
+* either via the UI
+* or delete the branch and re-create it with `mr`: `git push origin --delete TASK-42 && mr`.
 
-You can run merge (see below) at once: it will push as first step
+You can run merge (see below) at once: it will push as the first step
 
 ### Set up test command
 Typical workflow:
 * a developer commits broken tests
-* CI send you an email about broken pipeline
+* CI sends you an email about a broken pipeline
 * you should fix it. NOW.
 
 `mr` applies the [shift-left](https://en.wikipedia.org/wiki/Shift-left_testing) principle:
 * a developer commits broken tests
-* a developer can't push: `mr` run tests BEFORE branch push
-* a developer has time to fix it 
+* the developer can't push: `mr` runs tests BEFORE branch push
+* the developer has time to fix it 
 
 `mr` will run this command BEFORE any branch push (topic or integration):
 ```sh
 $ git config mr.test 'npm test'   # for code repo
 $ git config mr.test 'yamllint .' # for ci repo
 ```
-you can clear any config value via `git config --unset`
+You can clear any config value via `git config --unset`
 
 ## Merge task to integration branch
 ```sh
@@ -100,20 +100,22 @@ $ mr to release
 
 ### Set up branch cascade merge
 Typical workflow:
-* merge to one integration branch (ex: `test`)
-* merge to another integration branch (ex: `premain`)
+* merge to one integration branch (e.g., `test`)
+* merge to another integration branch (e.g., `premain`)
 * merge to `main`
-* everything that goes to `main` should already be merged to preceding branches in this exact order.
+* everything that goes to `main` should already be merged to the preceding branches in this exact order.
+
 To configure those dependencies:
 ```sh
 $ git config --global branch.main.mr-merge-after test,premain
 ```
-will confirm merge to test first, then premain, then main (target branch) at last (order matters).
+This will confirm merge to test first, then premain, then main (target branch) last (order matters).
 
-use either `--global` or `--local` setting per repository clone, see `git config` [reference](https://git-scm.com/docs/git-config#FILES)
-`mr` 
-* checks if branch was already merged via `git log --oneline origin/master..origin/srcBranch`
-* produce merge commands for all dependent branches
+Use either `--global` or `--local` setting per repository clone, see `git config` [reference](https://git-scm.com/docs/git-config#FILES).
+
+`mr`:
+* checks if the branch was already merged via `git log --oneline origin/master..origin/srcBranch`
+* produces merge commands for all dependent branches
 ```sh
 $ mr hotfix to master
  > git push --set-upstream origin hotfix:hotfix
